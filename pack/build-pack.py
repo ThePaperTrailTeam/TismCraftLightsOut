@@ -249,6 +249,9 @@ def main():
     replaced[options] = edit_options(original.read(options).decode()).encode()
     for path, data in quests.quest_files().items():
         replaced[f"overrides/config/heracles/{path}"] = data
+    # The Modrinth App and Prism Launcher use overrides/icon.png as the
+    # instance icon.
+    replaced["overrides/icon.png"] = (HERE / "pack-icon.png").read_bytes()
     output = packbuild.DIST / f"{version}.mrpack"
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as zipped:
         zipped.writestr("modrinth.index.json", json.dumps(index, indent=2))
