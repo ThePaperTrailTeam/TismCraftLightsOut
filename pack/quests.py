@@ -50,6 +50,10 @@ def find(structure):
     return {"type": "heracles:structure", "structures": structure}
 
 
+def visit(biome):
+    return {"type": "heracles:biome", "biomes": biome}
+
+
 def advancement(*names):
     """Get all the advancements in `names`."""
     return {"type": "heracles:advancement", "advancements": list(names)}
@@ -183,6 +187,42 @@ CHAPTERS = {
         ("garland", "Garland", "sanity_renewed:garland", 2, 1, ["fish", "kitchen", "bag"],
          [item("sanity_renewed:garland")], [levels(5)],
          ["A garland slowly raises your sanity and makes you calmer. Look for its recipe in EMI."]),
+    ],
+    "The Wilds": [
+        ("w_mountain", "High Ground", "minecraft:snow_block", 0, 1, [],
+         [visit("#minecraft:is_mountain")], [levels(2)],
+         ["There is no map. Climb a mountain and learn the land around your home."]),
+        ("w_village", "Empty Houses", "minecraft:bell", 1, 0, ["w_mountain"],
+         [find("#minecraft:village")], [give("minecraft:emerald", 4), levels(2)],
+         ["Find a village. Villagers lock their doors at night, and the night is long."]),
+        ("w_graveyard", "The Graveyard", "minecraft:cobblestone_wall", 1, 1, ["w_mountain"],
+         [find("structory:graveyard")], [levels(3)],
+         ["Find a graveyard. Do not dig."]),
+        ("w_chapel", "The Old Chapel", "minecraft:candle", 1, 2, ["w_mountain"],
+         [find("structory:abandoned_chapel")], [levels(3)],
+         ["Find an abandoned chapel. Nobody prays here now."]),
+        ("w_manor", "The Manor", "minecraft:dark_oak_door", 2, 0, ["w_village"],
+         [find("structory:old_manor")], [levels(4)],
+         ["Find an old manor. Count the rooms on the way in, and again on the way out."]),
+        ("w_witch", "The Witch Hut", "minecraft:cauldron", 2, 1, ["w_graveyard"],
+         [find("betterwitchhuts:witch_hut")], [levels(4)],
+         ["Find a witch hut in the swamp."]),
+        ("w_crypt", "The Crypt", "minecraft:chiseled_stone_bricks", 2, 2, ["w_chapel"],
+         [find("nova_structures:creeping_crypt")], [levels(5)],
+         ["Find a crypt. Bring more torches than you think you need."]),
+        ("w_tower", "The Fire Tower", "minecraft:spruce_planks", 3, 0, ["w_manor"],
+         [find("structory:firetower")], [levels(3)],
+         ["Climb a fire tower and look out over the dark forest. Do you see a light? Do you see eyes?"]),
+        ("w_temple", "Sand and Bones", "minecraft:chiseled_sandstone", 3, 1, ["w_witch"],
+         [find("betterdeserttemples:desert_temple")], [levels(6)],
+         ["Find a desert temple. Watch for traps."]),
+        ("w_outpost", "Pillagers", "minecraft:crossbow", 3, 2, ["w_crypt"],
+         [find("#minecraft:pillager_outpost")], [levels(5)], []),
+        ("w_monument", "Under the Sea", "minecraft:prismarine", 4, 0, ["w_tower"],
+         [find("betteroceanmonuments:ocean_monument")], [levels(8)],
+         ["Find an ocean monument. The water is dark here too."]),
+        ("w_trial", "Trial Chambers", "minecraft:trial_key", 4, 2, ["w_outpost"],
+         [find("minecraft:trial_chambers")], [levels(8)], []),
     ],
     "Something in the Fog": [
         ("fog_root", "From the Fog", "minecraft:white_stained_glass", 0, 1, [],
