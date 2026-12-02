@@ -120,8 +120,10 @@ FO_REMOVE = ["fabric-api-"]
 # file only on the first start. The build replaces a line with the same
 # key, or adds the line. Tom's Storage and Travelers Backpack both use B,
 # so the storage terminal moves to K. Fabulously Optimized unbinds the Iris
-# key on K.
-OPTIONS = {"key_key.toms_storage.open_terminal": "key.keyboard.k"}
+# key on K. Simple Radio and Travelers Backpack both use Z, so the radio
+# moves to R. Fabulously Optimized unbinds the Iris key on R.
+OPTIONS = {"key_key.toms_storage.open_terminal": "key.keyboard.k",
+           "key_key.simpleradio.use_handheld": "key.keyboard.r"}
 
 # Exact versions for some projects (slug: version number), instead of the
 # newest one. Moonlight 1.21.1-3.9.0 (2026-11-30) has a mixin into a client

@@ -91,6 +91,7 @@ CHAPTERS = {
           "- **C:** zoom",
           "- **B:** open the backpack that you wear. **Z:** change the tool in its hands",
           "- **K:** storage terminal",
+          "- **R:** talk into the radio in your hand",
           "- **V:** voice chat menu. **M:** mute your microphone. **N:** turn voice chat off",
           "- **G:** voice chat groups. **H:** hide the voice chat icons",
           "---",
