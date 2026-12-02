@@ -12,7 +12,7 @@ but the dark is never quiet. Five stalkers hunt you, a sanity meter
 watches your mind, and only the death of the Ender Dragon breaks the
 curse. Fabulously Optimized keeps it fast.
 
-| 108 | 91 | 5 | 40 min | 2 min | 20 |
+| 109 | 91 | 5 | 40 min | 2 min | 20 |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | mods | quests | stalkers | night | day | monster cap |
 
@@ -38,9 +38,10 @@ curse. Fabulously Optimized keeps it fast.
 ---
 
 > [!NOTE]
-> **Release 1.1 is out.** The questline grows to 91 quests, with new
-> chapters for exploration and the Nether. The storage terminal key moves
-> to K. The title screen now tells you when a new release is out.
+> **Release 1.2 is out.** The server now checks the release of your
+> pack. If your pack is old, the server tells you where to download the
+> new one. Release 1.1 made the questline 91 quests long and moved the
+> storage terminal key to K.
 
 ---
 
@@ -145,6 +146,7 @@ each chapter takes you one step nearer to the End.
 |---|---|
 | Odyssey Quests | The quest book with the questline |
 | Simple Modpack Update Checker | Tells you on the title screen when a new release is out |
+| HailWall | The server checks the mods of each player. It blocks cheat mods and packs of another release |
 | Farmer's Delight | Cooking and crops |
 | Travelers Backpack | A backpack with tanks and tools |
 | Tom's Simple Storage | A storage network in vanilla style |
@@ -196,6 +198,10 @@ the first start. Change them in Options, Controls.
 ## Server
 
 - Voice chat uses UDP port 24454.
+- HailWall kicks a player whose pack is of another release. The pack
+  holds a small marker mod, `tclightsout_<release>`, and the server
+  requires it. The install script copies `config/hailwall.json` to the
+  server, so install the same release on the server.
 - `pack/server-icon.png` is the server icon. Copy it into the server folder.
 - Start a new world with the pack installed. Preferred Gamerules sets the
   gamerules only when the server makes the world. For an old world, use these
