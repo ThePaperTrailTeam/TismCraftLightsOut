@@ -124,7 +124,7 @@ CHAPTERS = {
     "The First Night": [
         ("logs", "Wood Before Dark", "minecraft:oak_log", 0, 1, [],
          [item("#minecraft:logs", 16)], [levels(1)],
-         ["The day is short. Cut wood fast. Tree Harvester cuts the full tree at once."]),
+         ["The day is short. Cut wood fast."]),
         ("torches", "Light", "minecraft:torch", 1, 0, ["logs"],
          [item("minecraft:torch", 32)], [give("minecraft:coal", 8)],
          ["Light is life here. Carry torches all the time."]),
@@ -139,7 +139,7 @@ CHAPTERS = {
          ["A bed does not skip the night here. It only sets the place where you wake after you die."]),
         ("iron", "Iron", "minecraft:iron_ingot", 2, 0, ["torches"],
          [item("minecraft:iron_ingot", 12)], [levels(3)],
-         ["Mine in the light. Break one ore block and VeinMiner breaks the full vein."]),
+         ["Mine in the light. Do not dig into a dark cave without a torch in your hand."]),
         ("lantern", "Lantern", "minecraft:lantern", 3, 0, ["iron"],
          [item("minecraft:lantern", 2)], [levels(2)],
          ["Hold a lantern in your off hand. It lights your way and keeps the dark away."]),

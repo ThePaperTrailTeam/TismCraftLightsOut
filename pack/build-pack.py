@@ -68,8 +68,9 @@ MODS = [
     "odyssey-quests",  # quests: the questline is in quests.py
     "farmers-delight-refabricated", "travelersbackpack", "toms-storage",
     "lootr", "shared-lootr", "universal-graves", "just-player-heads",
-    "veinminer", "tree-harvester", "xaeros-world-map", "emi", "appleskin",
-    "mouse-tweaks",
+    # The pack has no map, no vein mining, no tree felling and no food
+    # numbers on the screen. These break the immersion of a horror pack.
+    "emi", "mouse-tweaks",
     # Hollow Steve needs Fabric API 0.116.17 or later. Fabulously Optimized
     # 6.5.0 has 0.116.12, so the build takes the newest one (see FO_REMOVE).
     "fabric-api",
