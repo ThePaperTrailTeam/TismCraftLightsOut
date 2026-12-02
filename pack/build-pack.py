@@ -66,6 +66,8 @@ MODS = [
     "ambientsounds",
     # A resource pack with more real sounds for the vanilla blocks and mobs.
     "enhanced-audio",
+    # Dust in the air of caves.
+    "cave-dust",
     # 2. The world
     "tectonic", "terralith", "incendium", "nullscape",
     "yungs-better-dungeons", "yungs-better-mineshafts", "yungs-better-strongholds",
