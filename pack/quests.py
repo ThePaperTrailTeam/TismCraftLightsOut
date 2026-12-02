@@ -1,0 +1,345 @@
+"""The questline of TC's Lights Out, for Odyssey Quests (Heracles).
+
+quest_files() returns the files that go in overrides/config/heracles/.
+Each quest is a JSON file in quests/<chapter>/<id>.json. groups.txt sets
+the order of the chapters.
+
+A quest is (id, title, icon, x, y, dependencies, tasks, rewards, text).
+x and y are grid cells. The script multiplies them by STEP.
+
+The story: the night is a curse, and Kenny is the curse in a body. His
+hunt stops only when the Ender Dragon dies. Each chapter takes the player
+one step nearer to the End, and the other stalkers wear down the mind on
+the way.
+"""
+import json
+
+STEP = 36
+
+# Heracles 2.0.3 does not center a chapter when it opens. It sets the view
+# offset to half the width of the chapter plus a margin of 100, so the view
+# centers on the point (-100, -100) to the left of and above the right and
+# bottom edges. quest_json() moves each chapter so that its last column and
+# its last row are at -100 - HALF, which puts the center of the chapter in
+# the center of the screen. HALF is half the width of a quest icon (24).
+MARGIN = 100
+HALF = 12
+
+
+# Tasks -------------------------------------------------------------------
+
+def item(name, amount=1, title=""):
+    """Have `name` (an item ID or #tag) in the inventory."""
+    task = {"type": "heracles:item", "item": name, "amount": amount,
+            "collection": "AUTOMATIC"}
+    if title:
+        task["title"] = title
+    return task
+
+
+def kill(entity, amount=1):
+    return {"type": "heracles:kill_entity", "entity": {"type": entity}, "amount": amount}
+
+
+def enter(dimension):
+    return {"type": "heracles:changed_dimension", "to": dimension}
+
+
+def find(structure):
+    """Stand in `structure` (an ID or #tag)."""
+    return {"type": "heracles:structure", "structures": structure}
+
+
+def advancement(*names):
+    """Get all the advancements in `names`."""
+    return {"type": "heracles:advancement", "advancements": list(names)}
+
+
+def check():
+    """A box that the player clicks."""
+    return {"type": "heracles:check"}
+
+
+# Rewards -----------------------------------------------------------------
+
+def give(name, count=1):
+    return {"type": "heracles:item", "item": {"id": name, "count": count}}
+
+
+def levels(amount):
+    return {"type": "heracles:xp", "xptype": "LEVEL", "amount": amount}
+
+
+# The quests --------------------------------------------------------------
+
+FOG = "watching:main/"  # the advancements of From The Fog
+
+CHAPTERS = {
+    "Read Me": [
+        ("r_start", "Lights Out", "minecraft:book", 0, 1, [], [check()],
+         [give("minecraft:torch", 16)],
+         ["# Welcome",
+          "This chapter tells you the rules of the pack. Read a page, then click its box.",
+          "Open this book with the button in your inventory. The other chapters are quests with rewards."]),
+        ("r_night", "The Long Night", "minecraft:clock", 1, 0, ["r_start"], [check()], [],
+         ["# The night",
+          "A day lasts 2 minutes. A night lasts 40 minutes.",
+          "- A bed sets your spawn point, but it does not skip the night.",
+          "- Phantoms do not come.",
+          "- Nights and caves are really dark. The moon phase changes how dark it is.",
+          "- Sometimes the moon turns red or blue. Stay inside on a blood moon."]),
+        ("r_mind", "Your Mind", "sanity_renewed:garland", 1, 1, ["r_start"], [check()], [],
+         ["# Sanity",
+          "The bar near your hunger bar is your sanity.",
+          "- The dark, rain, damage, hunger and monsters near you lower it.",
+          "- Food, pets, campfires, good music, carpets, paths and fishing raise it.",
+          "When it is low, you hear and see things that are not there.",
+          "When it is empty, the things become real. The Keep Your Mind chapter shows how to stay sane."]),
+        ("r_dark", "The Dark Bites", "minecraft:lantern", 1, 2, ["r_start"], [check()], [],
+         ["# Murk",
+          "Do not stay in full darkness. After some seconds a warning shows.",
+          "If you stay, the dark makes you blind and hurts you.",
+          "A torch or a lantern in your hand counts as light. So does the light of a friend near you."]),
+        ("r_death", "When You Die", "minecraft:skeleton_skull", 2, 0, ["r_night"], [check()], [],
+         ["# Graves",
+          "When you die, your items and your experience go into a grave.",
+          "- You get a death compass. It points to your grave.",
+          "- For 15 minutes, only you can open the grave. After that, all players can."]),
+        ("r_loot", "Loot Chests", "minecraft:chest", 2, 1, ["r_mind"], [check()], [],
+         ["# Lootr",
+          "Loot chests in structures are gold. A chest that you opened turns blue.",
+          "All players share one inventory in each loot chest. Take what you need and leave the rest for your friends."]),
+        ("r_voice", "Voice Chat", "minecraft:note_block", 2, 2, ["r_dark"], [check()], [],
+         ["# Simple Voice Chat",
+          "Players near you hear you. Press **V** to open the voice chat menu.",
+          "- Something in the dark can copy the voice and the skin of a friend.",
+          "- If a friend says something strange, look twice."]),
+        ("r_curse", "The Curse", "minecraft:wither_skeleton_skull", 3, 1,
+         ["r_death", "r_loot", "r_voice"], [check()], [give("minecraft:bread", 8)],
+         ["# What hunts you",
+          "You are not alone in this world. Some things watch. Some things hunt.",
+          "Only one thing breaks the curse: the death of the Ender Dragon.",
+          "The chapter Kenny's Curse shows the way. Good luck."]),
+    ],
+    "The First Night": [
+        ("logs", "Wood Before Dark", "minecraft:oak_log", 0, 1, [],
+         [item("#minecraft:logs", 16)], [levels(1)],
+         ["The day is short. Cut wood fast. Tree Harvester cuts the full tree at once."]),
+        ("torches", "Light", "minecraft:torch", 1, 0, ["logs"],
+         [item("minecraft:torch", 32)], [give("minecraft:coal", 8)],
+         ["Light is life here. Carry torches all the time."]),
+        ("campfire", "A Fire to Sit By", "minecraft:campfire", 1, 1, ["logs"],
+         [item("minecraft:campfire")], [levels(2)],
+         ["A campfire near you slowly raises your sanity."]),
+        ("door", "A Door That Locks", "minecraft:oak_door", 1, 2, ["logs"],
+         [item("#minecraft:wooden_doors")], [levels(1)],
+         ["Build a shelter with walls, a roof and a door. Light the inside."]),
+        ("bed", "A Place to Wake", "minecraft:red_bed", 2, 2, ["door"],
+         [item("#minecraft:beds")], [levels(2)],
+         ["A bed does not skip the night here. It only sets the place where you wake after you die."]),
+        ("iron", "Iron", "minecraft:iron_ingot", 2, 0, ["torches"],
+         [item("minecraft:iron_ingot", 12)], [levels(3)],
+         ["Mine in the light. Break one ore block and VeinMiner breaks the full vein."]),
+        ("lantern", "Lantern", "minecraft:lantern", 3, 0, ["iron"],
+         [item("minecraft:lantern", 2)], [levels(2)],
+         ["Hold a lantern in your off hand. It lights your way and keeps the dark away."]),
+        ("food", "A Warm Meal", "minecraft:cooked_beef", 2, 1, ["campfire"],
+         [item("#c:foods/cooked_meat", 8)], [levels(2)],
+         ["Hunger lowers your sanity. Keep food with you."]),
+        ("first_night", "The First Night", "minecraft:clock", 3, 1, ["lantern", "food", "bed"],
+         [check()], [give("minecraft:golden_apple"), levels(3)],
+         ["You have light, food and a door. Now wait for the night.",
+          "Click the box when you are ready."]),
+    ],
+    "Keep Your Mind": [
+        ("dog", "A Good Dog", "minecraft:bone", 0, 0, [],
+         [advancement("minecraft:husbandry/tame_an_animal")], [levels(3)],
+         ["Tame a wolf or a cat. A pet near you raises your sanity."]),
+        ("music", "Good Music", "minecraft:jukebox", 0, 1, [],
+         [item("minecraft:jukebox"), item("#c:music_discs")], [levels(3)],
+         ["Good music raises your sanity. Some discs are not good music. Do not play disc 11."]),
+        ("carpet", "Soft Floors", "minecraft:red_carpet", 0, 2, [],
+         [item("#minecraft:wool_carpets", 16)], [levels(2)],
+         ["Carpets and dirt paths raise your sanity when you walk on them."]),
+        ("fish", "Quiet Water", "minecraft:fishing_rod", 1, 0, ["dog"],
+         [advancement("minecraft:husbandry/fishy_business")], [levels(3)],
+         ["Each fish that you catch raises your sanity."]),
+        ("kitchen", "Home Cooking", "farmersdelight:cooking_pot", 1, 1, ["music"],
+         [item("farmersdelight:cooking_pot")], [give("farmersdelight:rope", 8), levels(3)],
+         ["Farmer's Delight meals keep you fed for a long time."]),
+        ("bag", "Pack Your Bags", "travelersbackpack:standard", 1, 2, ["carpet"],
+         [item("travelersbackpack:standard")], [levels(3)],
+         ["A Travelers Backpack holds items, two tanks and tools. Wear it and press **B**."]),
+        ("garland", "Garland", "sanity_renewed:garland", 2, 1, ["fish", "kitchen", "bag"],
+         [item("sanity_renewed:garland")], [levels(5)],
+         ["A garland slowly raises your sanity and makes you calmer. Look for its recipe in EMI."]),
+    ],
+    "Something in the Fog": [
+        ("fog_root", "From the Fog", "minecraft:white_stained_glass", 0, 1, [],
+         [advancement(FOG + "root")], [levels(1)],
+         ["# Something is out there",
+          "You cannot see him. He can see you."]),
+        ("fog_spot", "I Saw Someone", "minecraft:ender_eye", 1, 0, ["fog_root"],
+         [advancement(FOG + "spotted_herobrine")], [levels(3)],
+         ["A figure at the edge of the trees. White eyes. Then nothing."]),
+        ("fog_tree", "I Did Not Cut That", "minecraft:oak_leaves", 1, 1, ["fog_root"],
+         [advancement(FOG + "found_logless_tree")], [levels(3)],
+         ["Find a tree with its trunk gone and its leaves still in the air."]),
+        ("fog_tunnel", "A Tunnel Nobody Dug", "minecraft:stone_pickaxe", 1, 2, ["fog_root"],
+         [advancement(FOG + "found_torch_tunnel")], [levels(3)],
+         ["Find a tunnel that you did not dig. Do not go down it alone."]),
+        ("fog_gift", "Who Left This?", "minecraft:chest", 2, 0, ["fog_spot"],
+         [advancement(FOG + "dreadful_donation")], [levels(4)],
+         ["Something left you a gift. Do you want it?"]),
+        ("fog_place", "Built by Him", "minecraft:mossy_cobblestone", 2, 2, ["fog_tunnel"],
+         [advancement(FOG + "found_herobrine_structure")], [levels(4)],
+         ["Find a structure that he made."]),
+        ("fog_ten", "Ten Days", "minecraft:clock", 3, 1, ["fog_tree", "fog_gift", "fog_place"],
+         [advancement(FOG + "survive/10_days")], [give("minecraft:golden_apple", 2), levels(5)],
+         ["Survive ten days. He follows you all the way."]),
+    ],
+    "The Hollow One": [
+        ("hollow_1", "Stalker", "minecraft:skeleton_skull", 0, 0, [],
+         [kill("hollowreborn:stalker")], [give("minecraft:iron_chestplate"), levels(5)],
+         ["# Hollow Steve",
+          "He watches. He learns. He follows.",
+          "He moves when you look away, and he hears you when you sprint.",
+          "Defeat him one time. Escape does not count."]),
+        ("hollow_3", "Intruder", "minecraft:iron_sword", 1, 0, ["hollow_1"],
+         [kill("hollowreborn:stalker", 3)], [give("minecraft:shield"), levels(5)],
+         ["He searches your last position now. Defeat him three times."]),
+        ("hollow_5", "Hunter", "minecraft:diamond", 2, 0, ["hollow_3"],
+         [kill("hollowreborn:stalker", 5)], [give("minecraft:diamond", 4), levels(8)],
+         ["He comes from the side now. Block his heavy strikes and hit back."]),
+        ("hollow_7", "Predator", "minecraft:diamond_sword", 3, 0, ["hollow_5"],
+         [kill("hollowreborn:stalker", 7)], [give("minecraft:golden_apple", 2), levels(8)],
+         ["Seven times. He does not stop."]),
+        ("hollow_10", "Final", "minecraft:totem_of_undying", 4, 0, ["hollow_7"],
+         [kill("hollowreborn:stalker", 10)], [give("minecraft:netherite_scrap", 2), levels(15)],
+         ["Defeat him ten times, and he is gone for good."]),
+    ],
+    "Kenny's Curse": [
+        ("kenny_root", "The Curse Begins", "minecraft:wither_rose", 0, 1, [],
+         [advancement("kenny:root")], [levels(1)],
+         ["# Kenny",
+          "Something joined this world with you.",
+          "At first he only watches from far away. Then the warnings start. Then the hunt.",
+          "To kill him only buys time. Only the death of the Ender Dragon stops him."]),
+        ("k_iron", "Armor Up", "minecraft:iron_chestplate", 1, 1, ["kenny_root"],
+         [item("minecraft:iron_chestplate"), item("minecraft:shield")], [levels(3)],
+         ["You cannot hide from him for long. Get armor and a shield."]),
+        ("k_obsidian", "Obsidian", "minecraft:obsidian", 2, 1, ["k_iron"],
+         [item("minecraft:obsidian", 10)], [levels(3)],
+         ["Mine obsidian with a diamond pickaxe, or make a portal frame with a bucket."]),
+        ("k_nether", "Into the Fire", "minecraft:flint_and_steel", 3, 1, ["k_obsidian"],
+         [enter("minecraft:the_nether")], [levels(4)],
+         ["He follows you into the Nether. The Nether is no safer."]),
+        ("k_fortress", "Fortress", "minecraft:nether_bricks", 4, 0, ["k_nether"],
+         [find("betterfortresses:fortress")], [levels(5)],
+         ["Find a Nether fortress."]),
+        ("k_blaze", "Blaze Rods", "minecraft:blaze_rod", 5, 0, ["k_fortress"],
+         [item("minecraft:blaze_rod", 8)], [levels(5)], []),
+        ("k_pearls", "Ender Pearls", "minecraft:ender_pearl", 4, 2, ["k_nether"],
+         [item("minecraft:ender_pearl", 12)], [levels(5)],
+         ["Kill endermen or trade with piglins. Do not look at an enderman in the dark."]),
+        ("k_totem", "A Terrible Protection", "kenny:kenny_totem", 5, 2, ["k_pearls"],
+         [advancement("kenny:hold_totem")], [levels(8)],
+         ["When you defeat Kenny, he can drop his totem. It makes monsters flee, but it is his power."]),
+        ("k_eyes", "Eyes of Ender", "minecraft:ender_eye", 6, 1, ["k_blaze", "k_totem"],
+         [item("minecraft:ender_eye", 12)], [levels(5)],
+         ["Throw one into the air. It flies to the stronghold."]),
+        ("k_stronghold", "The Stronghold", "minecraft:end_portal_frame", 7, 1, ["k_eyes"],
+         [find("betterstrongholds:stronghold")], [levels(8)],
+         ["Find the stronghold and its portal room."]),
+        ("k_end", "No Safe Dimension", "minecraft:end_stone", 8, 1, ["k_stronghold"],
+         [advancement("kenny:enter_end")], [levels(10)],
+         ["Enter the End. He is at his strongest here, and he comes back while the dragon lives."]),
+    ],
+    "Below": [
+        ("dungeon", "Down Below", "minecraft:spawner", 0, 0, [],
+         [find("#betterdungeons:better_dungeons")], [levels(4)],
+         ["Find a YUNG's dungeon. Bring a lot of light."]),
+        ("mineshaft", "Old Tunnels", "minecraft:rail", 1, 0, ["dungeon"],
+         [find("#bettermineshafts:better_mineshafts")], [levels(4)], []),
+        ("ancient_city", "The Deep Dark", "minecraft:sculk_shrieker", 2, 0, ["mineshaft"],
+         [find("minecraft:ancient_city")], [levels(8)],
+         ["Find an ancient city. Walk slowly. Do not wake the Warden."]),
+        ("echo", "Echoes", "minecraft:echo_shard", 3, 0, ["ancient_city"],
+         [item("minecraft:echo_shard", 8)], [levels(6)], []),
+        ("recovery", "The Way Back", "minecraft:recovery_compass", 4, 0, ["echo"],
+         [item("minecraft:recovery_compass")], [levels(6)],
+         ["A recovery compass points to the place where you died."]),
+        ("otherside", "The Otherside", "deeperdarker:heart_of_the_deep", 3, 1, ["ancient_city"],
+         [enter("deeperdarker:otherside")], [levels(10)],
+         ["Kill a Warden. Its heart opens the portal in the ancient city. The Otherside is darker still."]),
+    ],
+    "Trust No One": [
+        ("mimic", "That Was Not Them", "minecraft:player_head", 0, 0, [],
+         [kill("simplemimics:mimic")], [levels(5)],
+         ["It had the face of a friend, and the voice of a friend. It was not your friend."]),
+        ("terror", "Inside Your Head", "minecraft:rotten_flesh", 1, 0, ["mimic"],
+         [kill("sanity_renewed:sneaking_terror")], [levels(5)],
+         ["When your sanity is empty, your mind makes its own monsters. Kill one."]),
+        ("stalker", "Rotting Stalker", "minecraft:bone", 2, 0, ["terror"],
+         [kill("sanity_renewed:rotting_stalker")], [levels(5)], []),
+    ],
+    "Dawn": [
+        ("dawn", "Break the Curse", "minecraft:dragon_head", 0, 0, [],
+         [kill("minecraft:ender_dragon")],
+         [give("minecraft:elytra"), give("minecraft:golden_apple", 4), levels(30)],
+         ["# Dawn",
+          "Kill the Ender Dragon. Kenny's hunt ends with it.",
+          "The nights stay long. The others still watch.",
+          "But for one morning, the light is yours."]),
+    ],
+}
+
+
+def quest_json(chapter, quest):
+    (_, title, icon, x, y, deps, tasks, rewards, text) = quest
+    right = max(q[3] for q in CHAPTERS[chapter])
+    bottom = max(q[4] for q in CHAPTERS[chapter])
+    shift = -MARGIN - HALF
+    position = [(x - right) * STEP + shift, (y - bottom) * STEP + shift]
+    return {
+        "display": {
+            "icon": {"type": "heracles:item", "item": {"id": icon}},
+            "title": json.dumps(title),
+            "description": text,
+            "groups": {chapter: {"position": position}},
+        },
+        "settings": {"unlockNotification": True},
+        "dependencies": deps,
+        "tasks": {f"task{i}": t for i, t in enumerate(tasks)},
+        "rewards": {f"reward{i}": r for i, r in enumerate(rewards)},
+    }
+
+
+def quest_files():
+    """Return {path under config/heracles: bytes}."""
+    files = {"groups.txt": ("\n".join(CHAPTERS) + "\n").encode()}
+    ids = set()
+    for chapter, quests in CHAPTERS.items():
+        folder = "".join(c for c in chapter.lower() if c.isalnum())
+        for quest in quests:
+            if quest[0] in ids:
+                raise SystemExit(f"Two quests have the ID {quest[0]}")
+            ids.add(quest[0])
+            files[f"quests/{folder}/{quest[0]}.json"] = (
+                json.dumps(quest_json(chapter, quest), indent=2) + "\n").encode()
+    for chapter, quests in CHAPTERS.items():
+        cells = [(q[3], q[4]) for q in quests]
+        if len(cells) != len(set(cells)):
+            raise SystemExit(f"Two quests in {chapter} have the same position")
+        for quest in quests:
+            for line in quest[8]:
+                # Heracles reads "--" as italic and "__" as underline. A line
+                # of "---" alone is a rule.
+                if line.strip() != "---" and ("--" in line or "__" in line):
+                    raise SystemExit(f"{quest[0]}: '--' or '__' in {line!r}")
+    for quests in CHAPTERS.values():
+        for quest in quests:
+            for dep in quest[5]:
+                if dep not in ids:
+                    raise SystemExit(f"{quest[0]} needs {dep}, which is not a quest")
+    return files
