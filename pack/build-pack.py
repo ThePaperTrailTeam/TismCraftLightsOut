@@ -102,8 +102,10 @@ FO_REMOVE = ["fabric-api-"]
 
 # Lines in the options.txt of Fabulously Optimized. The game reads this
 # file only on the first start. The build replaces a line with the same
-# key, or adds the line.
-OPTIONS = {}
+# key, or adds the line. Tom's Storage and Travelers Backpack both use B,
+# so the storage terminal moves to K. Fabulously Optimized unbinds the Iris
+# key on K.
+OPTIONS = {"key_key.toms_storage.open_terminal": "key.keyboard.k"}
 
 # Exact versions for some projects (slug: version number), instead of the
 # newest one. Moonlight 1.21.1-3.9.0 (2026-11-30) has a mixin into a client
