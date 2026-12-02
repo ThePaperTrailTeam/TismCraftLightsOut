@@ -84,8 +84,9 @@ MODS = [
     # 4. Optimization (Fabulously Optimized has the client side)
     "servercore", "chunky", "noisium", "vmp-fabric", "scalablelux",
     "alternate-current",
-    # One shader. It is off by default.
-    "complementary-reimagined",
+    # One shader, made for horror: Hysteria, the successor of Insanity. It is
+    # off by default. Complementary Reimagined was too bright and vivid.
+    "hysteria-shaders",
 ]
 
 FOLDERS = {"mod": "mods", "shader": "shaderpacks", "resourcepack": "resourcepacks"}
