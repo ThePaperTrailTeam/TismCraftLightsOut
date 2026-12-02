@@ -68,6 +68,9 @@ MODS = [
     "enhanced-audio",
     # Dust in the air of caves.
     "cave-dust",
+    # Fake players join, fake chat, lightning near you and strange signs.
+    # Only on the server.
+    "server-side-horror",
     # 2. The world
     "tectonic", "terralith", "incendium", "nullscape",
     "yungs-better-dungeons", "yungs-better-mineshafts", "yungs-better-strongholds",
