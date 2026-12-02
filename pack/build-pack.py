@@ -62,6 +62,8 @@ MODS = [
     "tense-ambience", "sound-physics-remastered",
     # Footsteps for players and mobs, so that you hear things walk near you.
     "presence-footsteps",
+    # Sound for each biome, cave and time of day.
+    "ambientsounds",
     # 2. The world
     "tectonic", "terralith", "incendium", "nullscape",
     "yungs-better-dungeons", "yungs-better-mineshafts", "yungs-better-strongholds",
@@ -121,8 +123,9 @@ OPTIONS = {"key_key.toms_storage.open_terminal": "key.keyboard.k"}
 # for each of its mobs. 1.3.3-plus-b is the last release.
 PINNED = {"moonlight": "1.21.1-3.8.5", "deeperdarker": "1.3.3-plus-b-fabric+1.21"}
 
-# Mods that do not go on the server.
-SERVER_EXCLUDE = []
+# Mods that do not go on the server (file name prefixes). CreativeCore is
+# a library of AmbientSounds, which is a client mod.
+SERVER_EXCLUDE = ["CreativeCore_"]
 
 # Mods that must be on both sides, whatever Modrinth says.
 SERVER_TOO = []
