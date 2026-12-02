@@ -60,6 +60,8 @@ MODS = [
     "preferred-gamerules",
     # Sound: tense ambience and echo in caves.
     "tense-ambience", "sound-physics-remastered",
+    # Footsteps for players and mobs, so that you hear things walk near you.
+    "presence-footsteps",
     # 2. The world
     "tectonic", "terralith", "incendium", "nullscape",
     "yungs-better-dungeons", "yungs-better-mineshafts", "yungs-better-strongholds",
