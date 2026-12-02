@@ -64,6 +64,8 @@ MODS = [
     "presence-footsteps",
     # Sound for each biome, cave and time of day.
     "ambientsounds",
+    # A resource pack with more real sounds for the vanilla blocks and mobs.
+    "enhanced-audio",
     # 2. The world
     "tectonic", "terralith", "incendium", "nullscape",
     "yungs-better-dungeons", "yungs-better-mineshafts", "yungs-better-strongholds",
@@ -266,6 +268,22 @@ def edit_options(text):
     return "\n".join(lines) + "\n"
 
 
+def enable_resource_packs(text, paths):
+    """Add the resource packs in `paths` to the resourcePacks line of
+    options.txt. The last pack in the list has the highest priority."""
+    lines = text.splitlines()
+    found = [i for i, x in enumerate(lines) if x.split(":", 1)[0] == "resourcePacks"]
+    if len(found) != 1:
+        sys.exit(f"options.txt has {len(found)} resourcePacks lines")
+    packs = json.loads(lines[found[0]].split(":", 1)[1])
+    for path in paths:
+        name = "file/" + path.split("/", 1)[1]
+        if name not in packs:
+            packs.append(name)
+    lines[found[0]] = "resourcePacks:" + json.dumps(packs, separators=(",", ":"))
+    return "\n".join(lines) + "\n"
+
+
 def main():
     if len(sys.argv) != 2 or sys.argv[1] not in ("mrpack", "server"):
         sys.exit("Usage: python3 build-pack.py <mrpack | server>")
@@ -300,7 +318,10 @@ def main():
     index.update(versionId=version, name=NAME, summary=SUMMARY)
     replaced = overrides()
     options = "overrides/config/yosbr/options.txt"
-    replaced[options] = edit_options(original.read(options).decode()).encode()
+    packs = [f["path"] for f in index["files"]
+             if f["path"].startswith("resourcepacks/") and f["path"] not in fo_files]
+    replaced[options] = enable_resource_packs(
+        edit_options(original.read(options).decode()), packs).encode()
     for path, data in quests.quest_files().items():
         replaced[f"overrides/config/heracles/{path}"] = data
     latest = VERSION_FILE.read_text().strip()
