@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/brand/banner.png" alt="TC's Lights Out, a large voxel moon behind a band of cloud, above dark pine trees in fog" width="760">
+<img src="assets/brand/banner.png" alt="TC's Lights Out, a large voxel moon with torn clouds in a starry sky, above dark pine trees in fog" width="760">
 
 ### Keep the torch lit
 
