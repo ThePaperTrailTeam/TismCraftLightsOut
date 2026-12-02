@@ -41,11 +41,14 @@ MODS = [
     # Five stalkers. From The Fog is Herobrine. Kenny is a curse that only
     # the death of the Ender Dragon stops. Hollow Steve is a boss that you
     # must defeat ten times. Corner Entity watches from dark corners and
-    # freezes when you look at it. Simple Mimics copies the skin, the name
-    # and the voice of a player.
+    # freezes when you look at it. Face of Horror puts faces in dark corners
+    # and whispers near the player.
+    # Simple Mimics is not in the pack: version 1.5.0 crashes the server
+    # (a NullPointerException in its chat code after it spawns a mimic) and
+    # keeps the server process alive after `stop`.
     # Cosmic Horror is not in the pack: it sends the IP address of the
     # player to ip-api.com and opens the camera app on Windows.
-    "from-the-fog", "kenny", "hollowsteve", "corner-entity", "simplemimics",
+    "from-the-fog", "kenny", "hollowsteve", "corner-entity", "face-of-horror",
     # The mind: a sanity meter, and a penalty for a long time in the dark.
     "sanity-renewed", "murk",
     # Sanity Renewed needs these, but Modrinth does not list them.
@@ -74,7 +77,7 @@ MODS = [
     # Hollow Steve needs Fabric API 0.116.17 or later. Fabulously Optimized
     # 6.5.0 has 0.116.12, so the build takes the newest one (see FO_REMOVE).
     "fabric-api",
-    # Proximity voice. Simple Mimics needs it.
+    # Proximity voice.
     "simple-voice-chat",
     # The game turns off chat for some accounts, for example accounts in the
     # UK without age verification. This client mod turns chat on again.

@@ -24,8 +24,8 @@ UA = {"User-Agent": "tismcraft-lightsout/1.0"}
 VANILLA = "1.21.1"
 
 # IDs that a mod registers only in its code, with no lang or data file.
-# A /summon on a test server found each one.
-CODE_ONLY = {"entity": {"simplemimics:mimic"}}
+# Add an ID here only after a /summon or /give on a test server finds it.
+CODE_ONLY = {}
 
 
 def fetch(url, target):
