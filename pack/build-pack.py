@@ -80,6 +80,7 @@ MODS = [
     # UK without age verification. This client mod turns chat on again.
     "no-chat-restrictions",
     "smuc",  # update checker: see VERSION_URL
+    "hailwall",  # kicks a client with another release: see release_marker()
     # 4. Optimization (Fabulously Optimized has the client side)
     "servercore", "chunky", "noisium", "vmp-fabric", "scalablelux",
     "alternate-current",
@@ -126,6 +127,10 @@ SERVER_TOO = []
 VERSION_FILE = HERE.parent / "version.toml"
 VERSION_URL = ("https://raw.githubusercontent.com/ThePaperTrailTeam/"
                "TismCraftLightsOut/main/version.toml")
+
+RELEASES_URL = "https://github.com/ThePaperTrailTeam/TismCraftLightsOut/releases"
+UPDATE_MESSAGE = (f"Your TC's Lights Out pack does not match the server. The server runs "
+                  f"release {RELEASE}. Download it from {RELEASES_URL}")
 
 NAME = "TC's Lights Out"
 SUMMARY = ("A survival horror pack: a long night, few monsters, five stalkers "
@@ -199,6 +204,35 @@ def add_mods(index):
     return added
 
 
+def release_marker():
+    """Return (mod ID, jar bytes) of an empty mod that names the release.
+
+    HailWall checks only mod IDs, so the ID holds the release. The server
+    requires this ID and kicks a client of another release."""
+    mod_id = "tclightsout_" + RELEASE.replace(".", "_")
+    meta = {"schemaVersion": 1, "id": mod_id, "version": RELEASE,
+            "name": f"{NAME} {RELEASE}", "environment": "client",
+            "description": "Marks the release of the pack for the server check."}
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, "w", zipfile.ZIP_DEFLATED) as jar:
+        jar.writestr("fabric.mod.json", json.dumps(meta, indent=2))
+    return mod_id, data.getvalue()
+
+
+def hailwall_config(mod_id):
+    """The HailWall config: block the usual cheat mods, require the marker."""
+    return json.dumps({
+        "mode": "blacklist", "enforce": True, "operatorsBypass": False,
+        "requireCompanionMod": True, "verifySignature": True,
+        "logModLists": True, "enableAccessLog": True, "accessLogRetentionDays": 5,
+        "whitelist": [],
+        "blacklist": ["meteor-client", "wurst", "baritone", "xray", "xrayultimate", "freecam"],
+        "requiredMods": [mod_id],
+        "messageMissingRequired": UPDATE_MESSAGE + ". Missing:",
+        "messageNoCompanion": UPDATE_MESSAGE + ".",
+    }, indent=2).encode()
+
+
 def overrides():
     """Return {path in the mrpack: bytes} for the files of the pack."""
     replaced = {}
@@ -266,6 +300,9 @@ def main():
     replaced["overrides/config/simple-modpack-update-checker.json"] = json.dumps(
         {"configVersion": 2, "localVersion": RELEASE, "identifier": VERSION_URL},
         indent=2).encode()
+    mod_id, marker = release_marker()
+    replaced[f"overrides/mods/{mod_id}.jar"] = marker
+    replaced["overrides/config/hailwall.json"] = hailwall_config(mod_id)
     # The Modrinth App and Prism Launcher use overrides/icon.png as the
     # instance icon.
     replaced["overrides/icon.png"] = (HERE / "pack-icon.png").read_bytes()
