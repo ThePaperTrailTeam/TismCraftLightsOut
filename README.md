@@ -12,7 +12,7 @@ but the dark is never quiet. Five stalkers hunt you, a sanity meter
 watches your mind, and only the death of the Ender Dragon breaks the
 curse. Fabulously Optimized keeps it fast.
 
-| 107 | 57 | 5 | 40 min | 2 min | 20 |
+| 108 | 91 | 5 | 40 min | 2 min | 20 |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | mods | quests | stalkers | night | day | monster cap |
 
@@ -28,11 +28,19 @@ curse. Fabulously Optimized keeps it fast.
   <a href="#install"><b>Install</b></a> |
   <a href="#quests"><b>Quests</b></a> |
   <a href="#mods"><b>Mods</b></a> |
+  <a href="#keys"><b>Keys</b></a> |
   <a href="#server"><b>Server</b></a> |
   <a href="#build"><b>Build</b></a>
 </p>
 
 </div>
+
+---
+
+> [!NOTE]
+> **Release 1.1 is out.** The questline grows to 91 quests, with new
+> chapters for exploration and the Nether. The storage terminal key moves
+> to K. The title screen now tells you when a new release is out.
 
 ---
 
@@ -73,7 +81,7 @@ Options, Video Settings, Shader Packs.
 ## Quests
 
 Open the quest book from the inventory (the Odyssey Quests button). The
-questline has 57 quests in 9 chapters. Kenny's curse is the main path:
+questline has 91 quests in 11 chapters. Kenny's curse is the main path:
 each chapter takes you one step nearer to the End.
 
 | Chapter | What you do |
@@ -81,10 +89,12 @@ each chapter takes you one step nearer to the End.
 | Read Me | The rules of the pack: the night, sanity, the dark, graves, loot and voice chat |
 | The First Night | Wood, torches, a campfire, a door, iron, a lantern and food before the dark |
 | Keep Your Mind | A pet, good music, carpets, fishing, cooking and a garland to keep your sanity |
-| Something in the Fog | The signs of Herobrine: a figure, cut trees, tunnels, gifts and his structures |
+| The Wilds | A mountain, a village, a graveyard, a chapel, a manor, a crypt, temples, a monument and trial chambers |
+| Something in the Fog | The signs of Herobrine: a figure, cut trees, tunnels, gifts, a ghost miner, and 100 days of survival |
 | The Hollow One | Defeat Hollow Steve 1, 3, 5, 7 and 10 times for better gear |
-| Kenny's Curse | Armor, the Nether, blaze rods, ender pearls, the eyes, the stronghold and the End |
-| Below | YUNG's dungeons and mineshafts, the ancient city, echo shards and the Otherside |
+| Kenny's Curse | Armor, the Nether, a fight with Kenny, his totem, the eyes, the stronghold and the End |
+| The Burning Dark | Piglin towns, castles, a keep, a bastion, the reactor, netherite and the Wither |
+| Below | YUNG's dungeons and mineshafts, the ancient city, the Otherside, its temple and resonarium |
 | Trust No One | Kill a Mimic and the monsters of your own mind |
 | Dawn | Kill the Ender Dragon and break the curse |
 
@@ -134,6 +144,7 @@ each chapter takes you one step nearer to the End.
 | Mod | What it does |
 |---|---|
 | Odyssey Quests | The quest book with the questline |
+| Simple Modpack Update Checker | Tells you on the title screen when a new release is out |
 | Farmer's Delight | Cooking and crops |
 | Travelers Backpack | A backpack with tanks and tools |
 | Tom's Simple Storage | A storage network in vanilla style |
@@ -163,6 +174,24 @@ each chapter takes you one step nearer to the End.
 | Distant Horizons | The fog and the dark do not work when you can see to the horizon |
 | Xaero's Minimap and World Map, Jade | A map makes the world small, and a radar or a tooltip shows the stalkers |
 | VeinMiner, Tree Harvester, AppleSkin | They make survival too easy and put numbers on the screen |
+
+## Keys
+
+The pack moves the keys that two mods share. These are the defaults on
+the first start. Change them in Options, Controls.
+
+| Key | Action |
+|---|---|
+| U | Quest book |
+| C | Zoom |
+| B | Open the backpack that you wear |
+| Z | Change the tool in the hands of the backpack |
+| K | Tom's Storage terminal (moved from B) |
+| V | Voice chat menu |
+| M | Mute your microphone |
+| N | Turn voice chat off |
+| G | Voice chat groups |
+| H | Hide the voice chat icons |
 
 ## Server
 
@@ -205,6 +234,9 @@ in the pack:
 ```bash
 python3 tools/check-quest-ids.py dist/lightsout.tismcraft.<release>.mrpack <cache folder>
 ```
+
+`version.toml` holds the newest release. The update checker in the pack
+reads it from GitHub. Change it in the same commit as `RELEASE`.
 
 `tools/draw-art.py` draws the icon and the banner. It uses only the Python
 standard library.
