@@ -12,7 +12,7 @@ but the dark is never quiet. Five stalkers hunt you, a sanity meter
 watches your mind, and only the death of the Ender Dragon breaks the
 curse. Fabulously Optimized keeps it fast.
 
-| 109 | 91 | 5 | 40 min | 2 min | 20 |
+| 117 | 174 | 5 | 40 min | 2 min | 20 |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | mods | quests | stalkers | night | day | monster cap |
 
@@ -38,9 +38,11 @@ curse. Fabulously Optimized keeps it fast.
 ---
 
 > [!NOTE]
-> **Release 1.3 is out.** Hysteria, a horror shader, replaces
-> Complementary Reimagined. Face of Horror replaces Simple Mimics, which
-> crashed the server. Release 1.2 added the release check on the server.
+> **Release 1.4 is out.** The pack has new sound: footsteps, ambience for
+> each biome, the Enhanced Audio resource pack and dust in caves. Simple
+> Radio adds walkie-talkies, and Server Side Horror adds fake players,
+> strange signs and other tricks of the server. The questline grows from
+> 91 to 174 quests. Release 1.3 changed the shader to Hysteria.
 
 ---
 
@@ -81,22 +83,25 @@ successor of Insanity. Turn it on in Options, Video Settings, Shader Packs.
 ## Quests
 
 Open the quest book from the inventory (the Odyssey Quests button). The
-questline has 91 quests in 11 chapters. Kenny's curse is the main path:
+questline has 174 quests in 14 chapters. Kenny's curse is the main path:
 each chapter takes you one step nearer to the End.
 
 | Chapter | What you do |
 |---|---|
-| Read Me | The rules of the pack: the night, sanity, the dark, graves, loot and voice chat |
-| The First Night | Wood, torches, a campfire, a door, iron, a lantern and food before the dark |
-| Keep Your Mind | A pet, good music, carpets, fishing, cooking and a garland to keep your sanity |
-| The Wilds | A mountain, a village, a graveyard, a chapel, a manor, a crypt, temples, a monument and trial chambers |
-| Something in the Fog | The signs of Herobrine: a figure, cut trees, tunnels, gifts, a ghost miner, and 100 days of survival |
+| Read Me | The rules of the pack: the night, sanity, the dark, graves, loot, sound, voice chat, radios and the tricks of the server |
+| The First Night | Wood, torches, a campfire, a door, tools, iron, armor, a lantern and food before the dark |
+| Keep Your Mind | A pet, good music, carpets, fishing, Farmer's Delight cooking, a feast and a garland to keep your sanity |
+| Hold the Fort | A storage network, backpack upgrades and loot chests |
+| Static | Copper wire, walkie-talkies, a radio at home and a radio station |
+| The Wilds | Villages, a graveyard, a chapel, manors, crypts, taverns, ruins, temples, a monument, trial chambers and the Spider Queen |
+| Something in the Fog | The signs of Herobrine: a figure, cut trees, tunnels, gifts, a shrine, a nightmare, and 200 days of survival |
 | The Hollow One | Defeat Hollow Steve 1, 3, 5, 7 and 10 times for better gear |
 | Kenny's Curse | Armor, the Nether, a fight with Kenny, his totem, the eyes, the stronghold and the End |
-| The Burning Dark | Piglin towns, castles, a keep, a bastion, the reactor, netherite and the Wither |
-| Below | YUNG's dungeons and mineshafts, the ancient city, the Otherside, its temple and resonarium |
-| Trust No One | The faces in the dark and the monsters of your own mind |
+| The Burning Dark | Piglin towns, castles, a keep, a bastion, a port, the reactor, netherite, the Wither and the Inferno |
+| Below | YUNG's dungeons and mineshafts, the ancient city, the Warden, the Otherside, its temple, resonarium and Warden armor |
+| Trust No One | The faces in the dark, the monsters of your own mind, and the players that nobody invited |
 | Dawn | Kill the Ender Dragon and break the curse |
+| Beyond | The outer End: cities, a castle, a lighthouse, a lost ship, the Nullscape biomes and the bones of an old dragon |
 
 `pack/quests.py` holds the questline. The build writes it to
 `config/heracles` in the pack. The server reads the quests from its own
@@ -115,6 +120,7 @@ each chapter takes you one step nearer to the End.
 | Face of Horror | Faces in dark corners, whispers, and jumpscares that freeze you for a moment |
 | Sanity Renewed | A sanity meter. At zero, your mind makes monsters |
 | Murk | Blindness and damage when you stay in full darkness |
+| Server Side Horror | After three days: fake players join, signs appear, torches go out, and you hear steps and digging when you are alone |
 
 ### The night and the sound
 
@@ -126,6 +132,10 @@ each chapter takes you one step nearer to the End.
 | Preferred Gamerules | Sets the gamerules of a new world: no bed skip, no phantoms, no coordinates on F3 |
 | Tense Ambience | Tense sounds in each biome |
 | Sound Physics Remastered | Echo and muffled sound in caves |
+| Presence Footsteps | Footsteps for players and mobs |
+| AmbientSounds | Sound for each biome, cave and time of day |
+| Enhanced Audio | A resource pack with more real sounds. It is on by default |
+| Cave Dust | Dust in the air of caves |
 
 ### The world
 
@@ -154,6 +164,7 @@ each chapter takes you one step nearer to the End.
 | Just Player Heads | Players drop their head |
 | EMI, Mouse Tweaks | Recipes and faster inventory work |
 | Simple Voice Chat | Talk to players near you |
+| Simple Radio | Walkie-talkies, radios and radio stations for a long distance |
 | No Chat Restrictions | Turns chat on for restricted accounts |
 
 ### Optimization
@@ -190,6 +201,7 @@ the first start. Change them in Options, Controls.
 | B | Open the backpack that you wear |
 | Z | Change the tool in the hands of the backpack |
 | K | Tom's Storage terminal (moved from B) |
+| R | Talk into the radio in your hand (moved from Z) |
 | V | Voice chat menu |
 | M | Mute your microphone |
 | N | Turn voice chat off |
@@ -209,6 +221,9 @@ the first start. Change them in Options, Controls.
   commands:
   `/gamerule playersSleepingPercentage 101`, `/gamerule doInsomnia false`
   and `/gamerule reducedDebugInfo true`.
+- `config/serversidehorror.json` turns off two events of Server Side Horror:
+  the long night (Better Days already makes the night long) and the join
+  in a dungeon far from home.
 - The pack keeps Deeper and Darker at 1.3.3-plus-b. Version 2.0.0s-beta.2
   logs "has no attributes" for each of its mobs.
 
