@@ -38,10 +38,9 @@ curse. Fabulously Optimized keeps it fast.
 ---
 
 > [!NOTE]
-> **Release 1.2 is out.** The server now checks the release of your
-> pack. If your pack is old, the server tells you where to download the
-> new one. Release 1.1 made the questline 91 quests long and moved the
-> storage terminal key to K.
+> **Release 1.3 is out.** Hysteria, a horror shader, replaces
+> Complementary Reimagined. Face of Horror replaces Simple Mimics, which
+> crashed the server. Release 1.2 added the release check on the server.
 
 ---
 
@@ -54,7 +53,7 @@ TC's Lights Out has four parts:
    True Darkness makes nights and caves really dark. Enhanced Celestials
    adds blood moons and other moon events.
 2. **The stalkers.** Herobrine, Kenny, Hollow Steve, the Corner Entity and
-   the Mimics. Each one hunts in its own way.
+   the faces of Face of Horror. Each one hunts in its own way.
 3. **The mind.** Sanity Renewed adds a sanity meter. The dark, the rain and
    the monsters lower it. Pets, food, fire and music raise it. Murk hurts
    you if you stay in full darkness.
@@ -76,8 +75,8 @@ coordinates. Learn the land, and mark your way home with torches.
 
 Play with sound. Headphones are better.
 
-The Complementary Reimagined shader is in the pack but off. Turn it on in
-Options, Video Settings, Shader Packs.
+The Hysteria shader is in the pack but off. It is a horror shader, the
+successor of Insanity. Turn it on in Options, Video Settings, Shader Packs.
 
 ## Quests
 
@@ -96,7 +95,7 @@ each chapter takes you one step nearer to the End.
 | Kenny's Curse | Armor, the Nether, a fight with Kenny, his totem, the eyes, the stronghold and the End |
 | The Burning Dark | Piglin towns, castles, a keep, a bastion, the reactor, netherite and the Wither |
 | Below | YUNG's dungeons and mineshafts, the ancient city, the Otherside, its temple and resonarium |
-| Trust No One | Kill a Mimic and the monsters of your own mind |
+| Trust No One | The faces in the dark and the monsters of your own mind |
 | Dawn | Kill the Ender Dragon and break the curse |
 
 `pack/quests.py` holds the questline. The build writes it to
@@ -113,7 +112,7 @@ each chapter takes you one step nearer to the End.
 | Kenny | A curse that grows from far sightings into a hunt. Only the death of the Ender Dragon stops it |
 | Hollow Steve | A stalker boss. Defeat him ten times to end his hunt |
 | Corner Entity | Watches from dark corners, freezes when you look, and comes nearer when you look away |
-| Simple Mimics | Copies the skin, the name and the voice of a player |
+| Face of Horror | Faces in dark corners, whispers, and jumpscares that freeze you for a moment |
 | Sanity Renewed | A sanity meter. At zero, your mind makes monsters |
 | Murk | Blindness and damage when you stay in full darkness |
 
@@ -171,6 +170,8 @@ each chapter takes you one step nearer to the End.
 | Mod | Why |
 |---|---|
 | Cosmic Horror | It sends the IP address of the player to ip-api.com and opens the camera app on Windows |
+| Simple Mimics | Version 1.5.0 crashes the server after it spawns a mimic, and keeps the server process alive after `stop` |
+| Complementary Reimagined | Too bright and vivid for a horror pack. Hysteria replaces it |
 | Mob Spawn Control | Its mixin stops Minecraft 1.21.1 from starting. ServerCore sets the mob caps |
 | Dynamic Flashlight 3.0.0 beta | Its spawner mixin stops the server from starting |
 | Distant Horizons | The fog and the dark do not work when you can see to the horizon |
@@ -208,9 +209,6 @@ the first start. Change them in Options, Controls.
   commands:
   `/gamerule playersSleepingPercentage 101`, `/gamerule doInsomnia false`
   and `/gamerule reducedDebugInfo true`.
-- Simple Mimics 1.5.0 keeps the server process alive after `stop`. The
-  world saves, but the process does not end. Stop the process after the
-  log shows "All dimensions are saved".
 - The pack keeps Deeper and Darker at 1.3.3-plus-b. Version 2.0.0s-beta.2
   logs "has no attributes" for each of its mobs.
 
