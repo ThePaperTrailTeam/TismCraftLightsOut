@@ -39,9 +39,12 @@ MODS = [
     # 1. The horror
     # Five stalkers. From The Fog is Herobrine. Kenny is a curse that only
     # the death of the Ender Dragon stops. Hollow Steve is a boss that you
-    # must defeat ten times. Cosmic Horror makes the world feel wrong.
-    # Simple Mimics copies the skin, the name and the voice of a player.
-    "from-the-fog", "kenny", "hollowsteve", "cosmic-horror", "simplemimics",
+    # must defeat ten times. Corner Entity watches from dark corners and
+    # freezes when you look at it. Simple Mimics copies the skin, the name
+    # and the voice of a player.
+    # Cosmic Horror is not in the pack: it sends the IP address of the
+    # player to ip-api.com and opens the camera app on Windows.
+    "from-the-fog", "kenny", "hollowsteve", "corner-entity", "simplemimics",
     # The mind: a sanity meter, and a penalty for a long time in the dark.
     "sanity-renewed", "murk",
     # Sanity Renewed needs these, but Modrinth does not list them.
