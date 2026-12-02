@@ -85,8 +85,8 @@ MODS = [
     # Hollow Steve needs Fabric API 0.116.17 or later. Fabulously Optimized
     # 6.5.0 has 0.116.12, so the build takes the newest one (see FO_REMOVE).
     "fabric-api",
-    # Proximity voice.
-    "simple-voice-chat",
+    # Proximity voice, and radios and walkie-talkies for a long distance.
+    "simple-voice-chat", "simple-radio",
     # The game turns off chat for some accounts, for example accounts in the
     # UK without age verification. This client mod turns chat on again.
     "no-chat-restrictions",
