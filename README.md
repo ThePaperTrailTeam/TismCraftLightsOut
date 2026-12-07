@@ -21,7 +21,7 @@ curse. Fabulously Optimized keeps it fast.
 ![Java](https://img.shields.io/badge/java-21-e76f00?style=for-the-badge&logo=openjdk&logoColor=ffffff)
 ![Fabulously Optimized](https://img.shields.io/badge/base-fabulously_optimized_6.5.0-3c8de6?style=for-the-badge)
 [![Release](https://img.shields.io/github/v/release/ThePaperTrailTeam/TismCraftLightsOut?style=for-the-badge&label=release&color=16181c)](https://github.com/ThePaperTrailTeam/TismCraftLightsOut/releases/latest)
-[![CC BY-NC licence](https://img.shields.io/badge/cc_by--nc_licence-3a3f47?style=for-the-badge)](LICENSE)
+[![GPL-3.0 licence](https://img.shields.io/badge/gpl--3.0_licence-3a3f47?style=for-the-badge)](LICENSE)
 
 <p align="center">
   <a href="#overview"><b>Overview</b></a> |
@@ -265,3 +265,7 @@ standard library.
 Each mod belongs to its author. The pack downloads each mod from Modrinth
 and holds no mod files. The art, the scripts and the configs in this
 repository are by Stiven Gjekaj.
+
+## Licence
+
+The scripts, the configs, the art, the text, and the documentation of TC's Lights Out are under GPL-3.0-or-later. See [LICENSE](LICENSE). The licence does not apply to the mods in the pack. Each mod belongs to its author and has its own licence. The pack downloads each mod from Modrinth.
